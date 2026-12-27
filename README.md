@@ -14,8 +14,8 @@ A read-only snapshot of Liam's calendars. It exists so other AI agents can read 
 | [`calendar.md`](calendar.md) | Readable agenda. **Read this first.** It has the upcoming instances of recurring events (2026-12-28 to 2027-03-31), the rules of every recurring series, all single events, and the 2026–2027 public holidays. |
 | [`calendars/google-primary.json`](calendars/google-primary.json) | Full event data for the Personal calendar (the Google primary calendar). |
 | [`calendars/google-work.json`](calendars/google-work.json) | Full event data for the Work calendar (imported Google calendar). |
-| [`calendars/google-sport.json`](calendars/google-sport.json) | Full event data for the Sport calendar (imported Google calendar). |
-| [`export-info.json`](export-info.json) | Export metadata, event counts, and the calendars that were checked but are empty. |
+| [calendars/google-sport.json](calendars/google-sport.json) | Full event data for the Sport calendar (imported Google calendar). |
+| [`export-info.json](export-info.json) | Export metadata, event counts, and the calendars that were checked but are empty. |
 
 Calendars that returned no events at export time: Compass ScheduleSHA0042 and World Rugby (Google Calendar), plus the two Outlook calendars ("Calendar" and "Your family").
 
@@ -56,7 +56,7 @@ Event fields follow the Google Calendar API:
 2. Ignore any event with `status: "cancelled"`, except exceptions that cancel a single instance (step 5).
 3. A single event happens at `start` to `end`.
 4. For a series master, expand its `RRULE` starting at `start` in the event's `timeZone`. Skip times listed in `EXDATE` lines. Stop at `UNTIL` or after `COUNT` occurrences if present. For timed events in the Work and Sport files, `dateTime` ends in `Z` (UTC); `timeZone` (`Australia/Melbourne`) is the zone the wall-clock time belongs to, so convert it to Melbourne local time.
-5. For each expanded instance, look for an exception with the same `recurringEventId` and and `originalStartTime` equal to the instance start. If the exception is `cancelled`, drop the instance. Otherwise use the exception instead of the generated instance.
+5. For each expanded instance, look for an exception with the same `recurringEventId` and an `originalStartTime` equal to the instance start. If the exception is `cancelled`, drop the instance. Otherwise use the exception instead of the generated instance.
 6. All-day events have no times. Multi-day all-day events use an exclusive `end.date`.
 
 ### Counts
