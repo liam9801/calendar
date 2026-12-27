@@ -1,0 +1,129 @@
+{
+  "exported_at": "2026-12-27T22:59:00Z",
+  "exported_at_local": "2026-12-28T09:59:00+11:00",
+  "time_zone": "Australia/Melbourne",
+  "repository": "liam9801/calendar",
+  "files": {
+    "README.md": "How to read this repository.",
+    "calendar.md": "Readable agenda: upcoming instances 2026-12-28 to 2027-03-31, recurring series rules, all single events, public holidays 2026-2027.",
+    "calendars/google-primary.json": "Personal calendar (Google primary), full event data.",
+    "calendars/google-work.json": "Work calendar (Google, imported), full event data.",
+    "calendars/google-sport.json": "Sport calendar (Google, imported), full event data.",
+    "export-info.json": "This file."
+  },
+  "upcoming_window": {
+    "from": "2026-12-28",
+    "to": "2027-03-31"
+  },
+  "accounts_checked": [
+    {
+      "provider": "Google Calendar",
+      "account": "liamshaw9801@gmail.com",
+      "calendars_found": 6,
+      "calendars_with_events": 4
+    },
+    {
+      "provider": "Outlook (Microsoft Graph)",
+      "account": "liamshawau@icloud.com",
+      "calendars_found": 2,
+      "calendars_with_events": 0
+    }
+  ],
+  "calendars_with_events": [
+    {
+      "name": "Personal (liamshaw9801@gmail.com)",
+      "calendar_id": "liamshaw9801@gmail.com",
+      "account": "liamshaw9801@gmail.com",
+      "provider": "Google Calendar",
+      "time_zone": "Australia/Melbourne",
+      "file": "calendars/google-primary.json",
+      "api_updated": "2026-12-08T03:29:30.719Z",
+      "events_total": 18,
+      "recurring_series": 3,
+      "single_events": 9,
+      "exceptions": 2,
+      "cancelled_instances": 4
+    },
+    {
+      "name": "Work",
+      "calendar_id": "68ptjmble0kepjd69ci3a2hoiq2i76gn@import.calendar.google.com",
+      "account": "liamshaw9801@gmail.com",
+      "provider": "Google Calendar (imported calendar)",
+      "time_zone": "UTC",
+      "file": "calendars/google-work.json",
+      "api_updated": "2026-12-27T22:25:44.413Z",
+      "events_total": 26,
+      "recurring_series": 7,
+      "single_events": 18,
+      "exceptions": 1,
+      "cancelled_instances": 0
+    },
+    {
+      "name": "Sport",
+      "calendar_id": "5c3trkgj9u34aj9g60uaug8hums97esi@import.calendar.google.com",
+      "account": "liamshaw9801@gmail.com",
+      "provider": "Google Calendar (imported calendar)",
+      "time_zone": "UTC",
+      "file": "calendars/google-sport.json",
+      "api_updated": "2026-12-27T22:01:37.506Z",
+      "events_total": 3,
+      "recurring_series": 3,
+      "single_events": 0,
+      "exceptions": 0,
+      "cancelled_instances": 0
+    }
+  ],
+  "empty_calendars_checked": [
+    {
+      "provider": "Google Calendar",
+      "account": "liamshaw9801@gmail.com",
+      "name": "Compass ScheduleSHA0042",
+      "calendar_id": "aoauqhbddkt6kt5odllsufaemjuf2l20@import.calendar.google.com",
+      "access_role": "reader",
+      "events": 0,
+      "note": "Subscribed school calendar. Returned no events at export time."
+    },
+    {
+      "provider": "Google Calendar",
+      "account": "liamshaw9801@gmail.com",
+      "name": "World Rugby",
+      "calendar_id": "ervc6f9706l45d512nvkjsdj9gradhpe@import.calendar.google.com",
+      "access_role": "reader",
+      "events": 0,
+      "note": "Subscribed calendar. Returned no events at export time."
+    },
+    {
+      "provider": "Outlook (Microsoft Graph)",
+      "account": "liamshawau@icloud.com",
+      "name": "Calendar (default)",
+      "events": 0,
+      "note": "Default Outlook calendar. Returned no events at export time."
+    },
+    {
+      "provider": "Outlook (Microsoft Graph)",
+      "account": "liamshawau@icloud.com",
+      "name": "Your family (shared)",
+      "events": 0,
+      "note": "Shared Outlook calendar. Returned no events at export time."
+    }
+  ],
+  "public_calendar_not_copied": {
+    "name": "Holidays in Australia",
+    "calendar_id": "en.australian#holiday@group.v.calendar.google.com",
+    "account": "liamshaw9801@gmail.com",
+    "provider": "Google Calendar (public subscribed calendar)",
+    "events": 278,
+    "date_range": "2021-01-01..2031-12-31",
+    "public_ics_url": "https://calendar.google.com/calendar/ical/en.australian%23holiday%40group.v.calendar.google.com/public/basic.ics",
+    "note": "Public holiday feed, not personal data. Not stored in this repository; calendar.md lists 2026-2027 holidays and the full feed is at public_ics_url."
+  },
+  "notes": [
+    "Google calendars were exported with the Google Calendar API (events.list, singleEvents=false, all dates, cancelled instances included).",
+    "Pagination was checked for every Google calendar with events; every event list ended with a nextSyncToken and no nextPageToken.",
+    "Holidays in Australia is a public subscribed calendar (public ICS feed: https://calendar.google.com/calendar/ical/en.australian%23holiday%40group.v.calendar.google.com/public/basic.ics). It is not copied into this repository; calendar.md lists its 2026-2027 holidays.",
+    "Outlook was read with Microsoft Graph; both calendars returned zero events.",
+    "Bookkeeping fields are removed from the event objects: etag, htmlLink, iCalUID, display_url, kind, created, updated, sequence, organizer, creator, reminders, colorId.",
+    "calendar.md expands recurring events only inside its upcoming window; the recurrence rules in the JSON files apply to all dates.",
+    "This repository is a snapshot. It does not update automatically."
+  ]
+}
